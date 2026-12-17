@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 
-const PasswordGen = () => {
+const PasswordGen = ({checkIncludeNumbersId, checkIncludeSpecialCharsId}) => {
     const [password, setPassword] = useState('')
     const [length, setLength] = useState(8)
     const [includeNumbers, setIncludeNumbers] = useState(false)
@@ -60,7 +60,6 @@ const PasswordGen = () => {
                     value={length}
                     onChange={(e) => setLength(parseInt(e.target.value))}
                     className='border border-gray-300 rounded-md px-4 py-2'
-                    id="length"
                 />
                 <label htmlFor="length">Length {length}</label>
             </div>
@@ -70,9 +69,9 @@ const PasswordGen = () => {
                     checked={includeNumbers}
                     onChange={(e) => setIncludeNumbers(e.target.checked)}
                     className='border border-gray-300 rounded-md px-4 py-2'
-                    id="numeric"
+                    id={checkIncludeNumbersId}
                 />
-                <label htmlFor="numeric">Include Numbers</label>
+                <label htmlFor={checkIncludeNumbersId}>Include Numbers</label>
             </div>
             <div className='flex gap-x-4'>
                 <input
@@ -81,9 +80,9 @@ const PasswordGen = () => {
                     // onChange={(e) => setIncludeSpecialChars(e.target.checked)}
                     onChange={(e) => setIncludeSpecialChars((prev) => !prev)}
                     className='border border-gray-300 rounded-md px-4 py-2'
-                    id="special"
+                    id={checkIncludeSpecialCharsId}
                 />
-                <label htmlFor="special">Include Special Characters</label>
+                <label htmlFor={checkIncludeSpecialCharsId}>Include Special Characters</label>
             </div>
         </div>
     )
