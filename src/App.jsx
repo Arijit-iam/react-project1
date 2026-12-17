@@ -6,24 +6,43 @@ import { useState } from 'react'
 import Card from './components/Card'
 import PasswordGen from './components/PasswordGen'
 import CurrencyConvertor from './components/CurrencyConvertor'
+// import {Home} from './components/Home/Home'
+import Home from './components/Home/Home'
+import MainTemplate from './components/MainTemplate'
+import { RouterProvider, createBrowserRouter } from 'react-router'
+
 
 function App() {
   // const [count, setCount] = useState(0)
 
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainTemplate />,
+    children: [
+      {
+        path: "",
+        element: <Home />
+      },
+      {
+        path: "/currency-convertor",
+        element: <CurrencyConvertor />
+      },
+      {
+        path: "/password-generator",
+        element: <PasswordGen />
+      },
+      {
+        path: "/card-component",
+        element: <Card />
+      }
+    ]
+  }
+])
+
   return (
     <>
-      {/* CARD COMPONENT */}
-      {/* <div className='flex gap-x-4'>
-        <Card title="Card 1" />
-        <Card title="Card 2" />
-      </div> */}
-
-      {/* PASSWORD GENERATOR */}
-      {/* <PasswordGen checkIncludeNumbersId="include-numbers" checkIncludeSpecialCharsId="include-special-chars" /> */}
-
-      
-      {/* CURRENCY CONVERTOR */}
-      <CurrencyConvertor />
+      <RouterProvider router={router} />
 
     </>
   )

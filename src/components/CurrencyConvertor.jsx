@@ -23,9 +23,9 @@ function CurrencyConvertor() {
     return (
         <>
             <h2 className="text-xl font-bold my-12">Currency Convertor</h2>
-            <CurrencyBox label="From" amount={fromAmount} currency={fromCurrency} onChangeAmount={setFromAmount} onChangeCurrency={setFromCurrency} currencyOption={currencyOption} />
+            <CurrencyBox label="From" amount={Number(fromAmount)} currency={fromCurrency} onChangeAmount={setFromAmount} onChangeCurrency={setFromCurrency} currencyOption={currencyOption} />
             <div className="my-4"></div>
-            <CurrencyBox label="To" amount={toAmount} currency={toCurrency} onChangeAmount={setToAmount} onChangeCurrency={setToCurrency} currencyOption={currencyOption} disabledInput={true} />
+            <CurrencyBox label="To" amount={Number(toAmount)} currency={toCurrency} onChangeAmount={setToAmount} onChangeCurrency={setToCurrency} currencyOption={currencyOption} disabledInput={true} />
             <button onClick={() => {
                     setFromAmount(toAmount);
                     setFromCurrency(toCurrency);

@@ -37,7 +37,7 @@ function CurrencyBox({
                         <input
                             type="number"
                             id={id}
-                            value={amount}
+                            value={Number(amount)}
                             onChange={(e) => onChangeAmount && onChangeAmount(Number(e.target.value))}
                             className="border border-gray-300 rounded-md p-2 block w-full"
                             disabled={disabledInput}
