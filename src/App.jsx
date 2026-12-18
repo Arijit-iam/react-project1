@@ -10,6 +10,7 @@ import CurrencyConvertor from './components/CurrencyConvertor'
 import Home from './components/Home/Home'
 import MainTemplate from './components/MainTemplate'
 import { RouterProvider, createBrowserRouter } from 'react-router'
+import TodoList from './components/TodoApp/TodoList'
 
 
 function App() {
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
       {
         path: "/card-component",
         element: <Card />
+      },
+      {
+        path: "/todo",
+        element: <TodoList />
       }
     ]
   }
