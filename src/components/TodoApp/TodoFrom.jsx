@@ -11,11 +11,9 @@ export default function TodoForm() {
     const addTask = (e) => {
         e.preventDefault();
         // console.log(todoTask);
+        todoTask==""?alert("Please enter a task"):
         addTodo({todoId: Date.now(), todoTask, completed: false})
         setTodoTask("");
-    // console.log(todos);
-        // const taskInput = e.target.elements[0];
-        // const task = taskInput.value.trim();
     }
 
 

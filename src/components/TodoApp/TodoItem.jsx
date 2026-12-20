@@ -3,17 +3,27 @@ import { useTodo } from "../../Contexts";
 
 export default function TodoItem({ eachTodo }) {
     const [todoMsg, setTodoMsg] = useState(eachTodo.todoTask);
-    const [isDisable, setisDisable] = useState(true);
-    const { updateTodo } = useTodo();
+    const [isDisable, setIsDisable] = useState(true);
+    const [isCompleted, setIsCompleted] = useState(eachTodo.completed);
+
+    const { updateTodo, deleteTodo } = useTodo();
     // setTodoMsg(taskName);
     const editTodo = () => {
         if (isDisable) {
-            setisDisable(false);
+            setIsDisable(false);
         } else {
-            updateTodo(eachTodo.todoId, { ...eachTodo, todoTask: todoMsg })
-            setisDisable(true);
+            if (todoMsg == "") {
+                alert("Taks cannot be empty");
+                return;
+            } else {
+                updateTodo(eachTodo.todoId, { ...eachTodo, todoTask: todoMsg })
+                setIsDisable(true);
+            }
 
         }
+    }
+    const deleteItem = () => {
+        deleteTodo(eachTodo.todoId);
     }
     return (
         <>
@@ -21,8 +31,8 @@ export default function TodoItem({ eachTodo }) {
                 <input
                     type="checkbox"
                     // value={todoMsg}
-                    // onChange={(e) => setTodoMsg(e.target.value)}
-                    checked={false}
+                    onChange={(e) => setIsCompleted((e)=>!isCompleted)}
+                    checked={isCompleted}
                     className="p-2 border border-gray-300 rounded bg-gray-200"
                 />
                 <input
@@ -30,14 +40,16 @@ export default function TodoItem({ eachTodo }) {
                     disabled={isDisable}
                     value={todoMsg}
                     onChange={(e) => setTodoMsg(e.target.value)}
-                    className={`p-2 focus:border-0 outline-0 rounded flex-grow-1 ml-2 ${!isDisable?'bg-white':''}`} />
+                    className={`p-2 focus:border-0 outline-0 rounded flex-grow-1 ml-2 ${!isDisable ? 'bg-white' : ''}`} />
 
                 <button
                     onClick={editTodo}
                     className="bg-blue-500 text-white w-auto p-2 rounded hover:bg-blue-600 mx-2">
-                    {isDisable?'Edit':'Save'}
+                    {isDisable ? 'Edit' : 'Save'}
                 </button>
-                <button className="bg-red-500 text-white w-auto p-2 rounded hover:bg-red-600">
+                <button
+                onClick={deleteItem}
+                className="bg-red-500 text-white w-auto p-2 rounded hover:bg-red-600">
                     Delete
                 </button>
             </div>
