@@ -8,7 +8,7 @@ export default function TodoList() {
     const [todos, setTodos] = useState([]);
 
     const addTodo = (todo) => {
-        setTodos([todo, ...todos]);
+        setTodos([...todos, todo]);
         // console.log(todos);
     }
     const updateTodo = (id, todo) => {
@@ -24,14 +24,26 @@ export default function TodoList() {
         // setTodos((oldTodos) => oldTodos.map((oldTodo) => (oldTodo.todoId === id ? todo : oldTodo)));
     }
     const deleteTodo = (id) => {
-        console.log(todos);
+        // console.log(todos);
         setTodos((oldTodos) => oldTodos.filter((oldTodo) => oldTodo.todoId !== id));
     }
+    // const completeTodo = (id) => {
+    //     console.log(todos);
+    //     // setTodos((oldTodos) => oldTodos.filter((oldTodo) => oldTodo.todoId !== id));
+    // }
 
-    // useEffect(() => {
-    //     // todos&&todos.length>0?setTodos(todos):setTodos([]);
-    //     // console.log(todos);
-    // })
+
+    useEffect(() => {
+        let currentTodos = localStorage.getItem("todos") && JSON.parse(localStorage.getItem("todos"));
+        if (currentTodos && currentTodos.length > 0) {
+            setTodos(currentTodos);
+        }
+    }, [])
+    useEffect(() => {
+        if (todos.length > 0) {
+            localStorage.setItem("todos", JSON.stringify(todos));
+        }
+    }, [addTodo, updateTodo, deleteTodo])
 
 
     return (

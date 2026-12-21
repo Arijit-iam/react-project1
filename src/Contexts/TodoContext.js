@@ -11,6 +11,7 @@ export const TodoContext = createContext({
     addTodo: (todo) => {},
     updateTodo: (id, todo) => {},
     deleteTodo: (id) => {},
+    completeTodo: (id) => {},
 });
 
 export const useTodo = () =>{
